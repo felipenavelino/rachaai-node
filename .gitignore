@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (não versionar segredos)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Build do frontend
+dist/
+frontend/dist/
+
+# Logs e cache
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage/
+.vite/
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Certificados/chaves locais
+*.pem
+*.key

@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: theme('colors.tinta');
+  font-family: theme('fontFamily.sans');
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Respeita quem prefere menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5
+           text-sm font-semibold transition focus:outline-none
+           focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-60
+           disabled:cursor-not-allowed;
+  }
+  .btn-primario {
+    @apply btn bg-marca-500 text-white shadow-flutua hover:bg-marca-600
+           focus-visible:ring-marca-500;
+  }
+  .btn-secundario {
+    @apply btn border border-slate-200 bg-white text-tinta hover:bg-slate-50
+           focus-visible:ring-marca-500;
+  }
+  .btn-fantasma {
+    @apply btn text-marca-700 hover:bg-marca-50 focus-visible:ring-marca-500;
+  }
+  .campo {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm
+           text-tinta placeholder:text-slate-400 transition
+           focus:border-marca-500 focus:outline-none focus:ring-4
+           focus:ring-marca-100;
+  }
+  .rotulo {
+    @apply mb-1.5 block text-sm font-medium text-slate-600;
+  }
+  .carta {
+    @apply rounded-xl2 border border-slate-100 bg-white shadow-carta;
+  }
+}
+
+/* Animação suave de entrada para listas e cartões. */
+@keyframes surge {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.surge {
+  animation: surge 0.4s ease both;
+}
